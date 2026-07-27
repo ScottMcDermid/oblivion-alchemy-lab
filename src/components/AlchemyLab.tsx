@@ -210,7 +210,7 @@ export default function AlchemyLab({ sharedBrew }: { sharedBrew?: BrewData }) {
                       Share
                     </Box>
                   </Button>
-                  <Button variant="contained" size="small" aria-label="Adjust your skills" onClick={() => setIsSettingsOpen(true)} sx={{ minWidth: 0, px: { xs: '6px', sm: undefined } }}>
+                  <Button variant="contained" size="small" aria-label="Adjust your skills" onClick={() => setIsSettingsOpen(prev => !prev)} sx={{ minWidth: 0, px: { xs: '6px', sm: undefined } }}>
                     <BookIcon fontSize="small" />
                     <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, ml: 0.5 }}>
                       Skills
