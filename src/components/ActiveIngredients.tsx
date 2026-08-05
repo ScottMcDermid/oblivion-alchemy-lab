@@ -2,16 +2,11 @@ import React, { useMemo } from 'react';
 import { Button, IconButton, Tooltip } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
-import Image from 'next/image';
-
-import { effectById, EffectId } from '@/data/effects';
+import { effectById } from '@/data/effects';
 import { useAlchemyStore } from '@/data/alchemyStore';
 import { findSharedEffects, getVisibleEffectCount } from '@/utils/alchemyUtils';
 import { cn } from '@/utils/cn';
-
-function getEffectIconPath(effectId: EffectId): string {
-  return `/icons/effects/${effectById[effectId].icon}.png`;
-}
+import EffectIcon from '@/components/EffectIcon';
 
 export default function ActiveIngredients() {
   const selectedIngredients = useAlchemyStore((s) => s.selectedIngredients);
@@ -87,12 +82,10 @@ export default function ActiveIngredients() {
                   )}
                 >
                   <Tooltip title={isVisible ? effect.name : '???'}>
-                    <Image
-                      src={getEffectIconPath(eid)}
-                      width={20}
-                      height={20}
+                    <EffectIcon
+                      icon={effect.icon}
+                      size={20}
                       alt={isVisible ? effect.name : 'Unknown effect'}
-                      className="h-5 w-5"
                     />
                   </Tooltip>
                   <span

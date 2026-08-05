@@ -16,9 +16,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import Image from 'next/image';
-
 import { EffectId, positiveEffects, negativeEffects } from '@/data/effects';
+import EffectIcon from '@/components/EffectIcon';
 import { ingredients } from '@/data/ingredients';
 import { useAlchemyStore } from '@/data/alchemyStore';
 import { getVisibleEffectCount } from '@/utils/alchemyUtils';
@@ -144,12 +143,10 @@ function FilterContent({
           tabIndex={-1}
           sx={{ padding: 0, color: 'white', '&.Mui-checked': { color: 'white' } }}
         />
-        <Image
-          src={`/icons/effects/${effect.icon}.png`}
-          width={24}
-          height={24}
+        <EffectIcon
+          icon={effect.icon}
+          size={24}
           alt={effect.name}
-          className="h-6 w-6"
         />
         <span className="text-base">{effect.name}</span>
       </div>

@@ -7,7 +7,6 @@ import { AppBar, Box, Button, IconButton, Snackbar, StyledEngineProvider, Toolba
 import BookIcon from '@mui/icons-material/Book';
 import ShareIcon from '@mui/icons-material/Share';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import theme from '@/app/theme';
 
@@ -35,10 +34,7 @@ import { useShareBrew } from '@/hooks/useShareBrew';
 import { cn } from '@/utils/cn';
 import type { BrewData } from '@/utils/brewCodec';
 import type { Ingredient } from '@/data/ingredients';
-
-function getEffectIconPath(effectId: EffectId): string {
-  return `/icons/effects/${effectById[effectId].icon}.png`;
-}
+import EffectIcon from '@/components/EffectIcon';
 
 function formatEffect(pe: PotionEffect): string {
   const effect = effectById[pe.id];
@@ -183,6 +179,7 @@ export default function AlchemyLab({ sharedBrew }: { sharedBrew?: BrewData }) {
                 aria-label="Oblivion Tools home"
                 sx={{ p: 0.5 }}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/oblivion-tools-icon.ico" alt="Oblivion Tools" width={16} height={16} style={{ display: 'block' }} />
               </IconButton>
               <Typography
@@ -267,12 +264,10 @@ export default function AlchemyLab({ sharedBrew }: { sharedBrew?: BrewData }) {
                                   isUnwanted && 'opacity-50',
                                 )}
                               >
-                                <Image
-                                  src={getEffectIconPath(pe.id)}
-                                  width={24}
-                                  height={24}
+                                <EffectIcon
+                                  icon={effectById[pe.id].icon}
+                                  size={24}
                                   alt={effect.name}
-                                  className="h-6 w-6"
                                 />
                                 <span className="flex-1 text-sm">{formatEffect(pe)}</span>
                                 {isUnwanted && (
@@ -324,12 +319,10 @@ export default function AlchemyLab({ sharedBrew }: { sharedBrew?: BrewData }) {
                                     )}
                                   >
                                     <Tooltip title={isVisible ? effect.name : '???'}>
-                                      <Image
-                                        src={getEffectIconPath(eid)}
-                                        width={20}
-                                        height={20}
+                                      <EffectIcon
+                                        icon={effectById[eid].icon}
+                                        size={20}
                                         alt={isVisible ? effect.name : 'Unknown effect'}
-                                        className="h-5 w-5"
                                       />
                                     </Tooltip>
                                     <span className={cn('text-xs', isShared && 'text-yellow-400')}>

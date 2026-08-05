@@ -1,16 +1,11 @@
 import React, { useMemo } from 'react';
 import { Tooltip } from '@mui/material';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import Image from 'next/image';
-
-import { effectById, EffectId } from '@/data/effects';
+import { effectById } from '@/data/effects';
 import { useAlchemyStore } from '@/data/alchemyStore';
 import { calculatePotion, getMastery, PlayerSettings, PotionEffect } from '@/utils/alchemyUtils';
 import { cn } from '@/utils/cn';
-
-function getEffectIconPath(effectId: EffectId): string {
-  return `/icons/effects/${effectById[effectId].icon}.png`;
-}
+import EffectIcon from '@/components/EffectIcon';
 
 function formatEffect(pe: PotionEffect): string {
   const effect = effectById[pe.id];
@@ -92,12 +87,10 @@ export default function PotionResult() {
                     isUnwanted && 'opacity-50',
                   )}
                 >
-                  <Image
-                    src={getEffectIconPath(pe.id)}
-                    width={24}
-                    height={24}
+                  <EffectIcon
+                    icon={effectById[pe.id].icon}
+                    size={24}
                     alt={effect.name}
-                    className="h-6 w-6"
                   />
 
                   <span className="flex-1 text-sm">{formatEffect(pe)}</span>

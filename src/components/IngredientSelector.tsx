@@ -2,18 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { Badge, TextField, Button, IconButton, Tooltip, InputAdornment } from '@mui/material';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import SearchIcon from '@mui/icons-material/Search';
-import Image from 'next/image';
-
 import { effectById, EffectId } from '@/data/effects';
 import { ingredients, Ingredient } from '@/data/ingredients';
 import { useAlchemyStore } from '@/data/alchemyStore';
 import { getVisibleEffectCount } from '@/utils/alchemyUtils';
 import { cn } from '@/utils/cn';
 import { IngredientFilters, isFilterActive } from '@/components/IngredientFilterDialog';
-
-function getEffectIconPath(effectId: EffectId): string {
-  return `/icons/effects/${effectById[effectId].icon}.png`;
-}
+import EffectIcon from '@/components/EffectIcon';
 
 export default function IngredientSelector({
   onIngredientSelect,
@@ -155,15 +150,11 @@ export default function IngredientSelector({
                         key={idx}
                         title={isVisible ? effectById[eid].name : '???'}
                       >
-                        <Image
-                          src={getEffectIconPath(eid)}
-                          width={20}
-                          height={20}
+                        <EffectIcon
+                          icon={effectById[eid].icon}
+                          size={20}
                           alt={isVisible ? effectById[eid].name : 'Unknown effect'}
-                          className={cn(
-                            'h-5 w-5',
-                            !isVisible && 'opacity-30',
-                          )}
+                          className={cn(!isVisible && 'opacity-30')}
                         />
                       </Tooltip>
                     );
