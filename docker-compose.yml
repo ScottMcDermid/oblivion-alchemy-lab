@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile.prod
     ports:
-      - '${PORT}:3000'
+      - '127.0.0.1:${PORT}:3000'
     environment:
       - PORT=3000
       - NODE_ENV=production
@@ -27,7 +27,7 @@ services:
       - /app/node_modules
       - /app/.next
     ports:
-      - '${PORT}:3000'
+      - '127.0.0.1:${PORT}:3000'
     restart: unless-stopped
     profiles:
       - development
